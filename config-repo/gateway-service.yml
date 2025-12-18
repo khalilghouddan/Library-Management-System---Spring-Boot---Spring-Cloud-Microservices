@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: book-service
+          uri: lb://GESTION-BOOK-SERVICES
+          predicates:
+            - Path=/gestion-book-services/**
+          filters:
+            - StripPrefix=1
+        - id: client-service
+          uri: lb://GESTION-CLIENT-SERVICE
+          predicates:
+            - Path=/gestion-client-service/**
+          filters:
+            - StripPrefix=1
+        - id: loan-service
+          uri: lb://GESTION-EMPRINTE-SERVICE
+          predicates:
+            - Path=/gestion-emprinte-service/**
+          filters:
+            - StripPrefix=1
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            exposedHeaders:
+              - "*"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
