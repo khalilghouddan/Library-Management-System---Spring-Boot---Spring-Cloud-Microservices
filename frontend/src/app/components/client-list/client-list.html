@@ -6,6 +6,13 @@
         </a>
     </div>
 
+    <div class="mb-6">
+        <input type="text" #searchInput (keyup.enter)="searchClients(searchInput.value)" placeholder="Search clients..."
+            class="w-full md:w-1/2 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+        <button (click)="searchClients(searchInput.value)"
+            class="ml-2 bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">Search</button>
+    </div>
+
     <div class="overflow-x-auto bg-white rounded-lg shadow">
         <table class="min-w-full leading-normal">
             <thead>
@@ -47,6 +54,8 @@
                         {{ client.telephone }}
                     </td>
                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
+                        <a [routerLink]="['/clients/edit', client.id]"
+                            class="text-yellow-600 hover:text-yellow-900 mr-2">Edit</a>
                         <button (click)="deleteClient(client.id)" class="text-red-600 hover:text-red-900">
                             Delete
                         </button>

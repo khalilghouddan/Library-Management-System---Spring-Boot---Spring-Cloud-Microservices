@@ -32,4 +32,14 @@ public class ClientController {
     public void deleteClient(@PathVariable Long id) {
         clientService.deleteClient(id);
     }
+
+    @GetMapping("/search")
+    public List<Client> searchClients(@RequestParam("keyword") String keyword) {
+        return clientService.searchClients(keyword);
+    }
+
+    @PutMapping("/{id}")
+    public Client updateClient(@PathVariable Long id, @RequestBody Client client) {
+        return clientService.updateClient(id, client);
+    }
 }

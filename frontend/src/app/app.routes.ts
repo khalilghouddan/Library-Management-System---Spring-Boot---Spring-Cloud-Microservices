@@ -10,8 +10,11 @@ export const routes: Routes = [
     { path: '', redirectTo: 'books', pathMatch: 'full' },
     { path: 'books', component: BookListComponent },
     { path: 'books/add', component: BookAddComponent },
+    { path: 'books/edit/:id', component: BookAddComponent },
     { path: 'clients', component: ClientListComponent },
     { path: 'clients/add', component: ClientAddComponent },
+    { path: 'clients/edit/:id', component: ClientAddComponent },
     { path: 'loans', component: LoanListComponent },
-    { path: 'loans/add', component: LoanAddComponent }
+    { path: 'loans/add', component: LoanAddComponent },
+    { path: 'loans/edit/:id', component: LoanAddComponent }
 ];

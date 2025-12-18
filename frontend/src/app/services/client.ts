@@ -26,4 +26,12 @@ export class ClientService {
   deleteClient(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  searchClients(keyword: string): Observable<Client[]> {
+    return this.http.get<Client[]>(`${this.apiUrl}/search?keyword=${keyword}`);
+  }
+
+  updateClient(id: number, client: Client): Observable<Client> {
+    return this.http.put<Client>(`${this.apiUrl}/${id}`, client);
+  }
 }

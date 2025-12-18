@@ -5,4 +5,5 @@ export interface Book {
   isbn: string;
   description: string;
   price: number;
+  available?: boolean;
 }

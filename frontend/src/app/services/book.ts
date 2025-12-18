@@ -26,4 +26,16 @@ export class BookService {
   deleteBook(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  searchBooks(keyword: string): Observable<Book[]> {
+    return this.http.get<Book[]>(`${this.apiUrl}/search?keyword=${keyword}`);
+  }
+
+  filterBooks(available: boolean): Observable<Book[]> {
+    return this.http.get<Book[]>(`${this.apiUrl}/filter?available=${available}`);
+  }
+
+  updateBook(id: number, book: Book): Observable<Book> {
+    return this.http.put<Book>(`${this.apiUrl}/${id}`, book);
+  }
 }

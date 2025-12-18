@@ -23,4 +23,5 @@ public class Book {
     private String isbn;
     private String description;
     private double price;
+    private Boolean available = true;
 }

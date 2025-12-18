@@ -21,7 +21,7 @@ public class Emprunt {
     private Long id;
     private LocalDate dateEmprunt;
     private LocalDate dateRetourPrevu;
-    private LocalDate dateRetourEffectif;
+    private LocalDate dateRetourEffective;
     private Long bookId;
     private Long clientId;
 }

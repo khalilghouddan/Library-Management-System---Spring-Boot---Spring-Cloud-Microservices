@@ -30,6 +30,33 @@ export class LoanListComponent implements OnInit {
     });
   }
 
+  searchLoans(keyword: string) {
+    if (!keyword.trim()) {
+      this.loadLoans();
+      return;
+    }
+    const clientId = Number(keyword);
+    if (isNaN(clientId)) return;
+
+    this.loanService.searchLoans(clientId).subscribe({
+      next: (data) => {
+        this.loans = data;
+        this.cd.detectChanges();
+      },
+      error: (err) => console.error(err)
+    });
+  }
+
+  filterLoans(status: string) {
+    this.loanService.filterLoans(status).subscribe({
+      next: (data) => {
+        this.loans = data;
+        this.cd.detectChanges();
+      },
+      error: (err) => console.error(err)
+    });
+  }
+
   deleteLoan(id: number) {
     if (confirm('Are you sure?')) {
       this.loanService.deleteLoan(id).subscribe(() => {

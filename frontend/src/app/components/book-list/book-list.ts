@@ -33,6 +33,35 @@ export class BookListComponent implements OnInit {
     });
   }
 
+  searchBooks(keyword: string) {
+    if (!keyword.trim()) {
+      this.loadBooks();
+      return;
+    }
+    this.bookService.searchBooks(keyword).subscribe({
+      next: (data) => {
+        this.books = data;
+        this.cd.detectChanges();
+      },
+      error: (err) => console.error(err)
+    });
+  }
+
+  filterBooks(availableStr: string) {
+    if (availableStr === '') {
+      this.loadBooks();
+      return;
+    }
+    const available = availableStr === 'true';
+    this.bookService.filterBooks(available).subscribe({
+      next: (data) => {
+        this.books = data;
+        this.cd.detectChanges();
+      },
+      error: (err) => console.error(err)
+    });
+  }
+
   deleteBook(id: number) {
     if (confirm('Are you sure?')) {
       this.bookService.deleteBook(id).subscribe(() => {

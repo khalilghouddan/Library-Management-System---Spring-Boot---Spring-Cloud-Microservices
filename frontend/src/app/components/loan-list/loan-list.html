@@ -6,6 +6,24 @@
         </a>
     </div>
 
+    <div class="mb-6 flex gap-4">
+        <div class="flex-grow">
+            <input type="number" #searchInput (keyup.enter)="searchLoans(searchInput.value)"
+                placeholder="Search by Client ID..."
+                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+        <div>
+            <select #statusFilter (change)="filterLoans(statusFilter.value)"
+                class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <option value="">All Status</option>
+                <option value="returned">Returned</option>
+                <option value="not_returned">Not Returned</option>
+            </select>
+        </div>
+        <button (click)="searchLoans(searchInput.value)"
+            class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">Search</button>
+    </div>
+
     <div class="overflow-x-auto bg-white rounded-lg shadow">
         <table class="min-w-full leading-normal">
             <thead>
@@ -24,7 +42,11 @@
                     </th>
                     <th
                         class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                        Return Date (Expected)
+                        Expected Return
+                    </th>
+                    <th
+                        class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        Effective Return
                     </th>
                     <th
                         class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
@@ -34,22 +56,19 @@
             </thead>
             <tbody>
                 <tr *ngFor="let loan of loans">
+                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">{{ loan.clientId }}</td>
+                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">{{ loan.bookId }}</td>
+                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">{{ loan.dateEmprunt }}</td>
+                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">{{ loan.dateRetourPrevu }}</td>
                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
-                        {{ loan.clientId }}
+                        <span *ngIf="loan.dateRetourEffective" class="text-green-600 font-semibold">{{
+                            loan.dateRetourEffective }}</span>
+                        <span *ngIf="!loan.dateRetourEffective" class="text-red-500 italic">Not Returned</span>
                     </td>
                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
-                        {{ loan.bookId }}
-                    </td>
-                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
-                        {{ loan.dateEmprunt }}
-                    </td>
-                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
-                        {{ loan.dateRetourPrevu }}
-                    </td>
-                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
-                        <button (click)="deleteLoan(loan.id)" class="text-red-600 hover:text-red-900">
-                            Delete
-                        </button>
+                        <a [routerLink]="['/loans/edit', loan.id]"
+                            class="text-yellow-600 hover:text-yellow-900 mr-2">Edit</a>
+                        <button (click)="deleteLoan(loan.id)" class="text-red-600 hover:text-red-900">Delete</button>
                     </td>
                 </tr>
             </tbody>

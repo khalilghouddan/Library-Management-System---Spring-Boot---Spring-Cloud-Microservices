@@ -1,17 +1,91 @@
 <div class="container mx-auto p-4 max-w-lg">
-    <h2 class="text-2xl font-bold mb-6 text-gray-800">Add New Loan</h2>
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">{{ isEditMode ? 'Edit Loan' : 'Add New Loan' }}</h2>
 
     <form (ngSubmit)="saveLoan()" #loanForm="ngForm" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
-        <div class="mb-4">
-            <label class="block text-gray-700 text-sm font-bold mb-2" for="bookId">Book ID</label>
-            <input type="number" id="bookId" [(ngModel)]="loan.bookId" name="bookId" required
-                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+        <!-- Client Selection -->
+        <div class="mb-6 relative">
+            <label class="block text-gray-700 text-sm font-bold mb-2">Client</label>
+
+            <div *ngIf="selectedClient"
+                class="flex justify-between items-center bg-purple-100 p-3 rounded mb-2 border border-purple-300">
+                <div>
+                    <span class="font-bold text-purple-800">{{ selectedClient.nom }}</span>
+                    <span class="text-xs text-purple-600 ml-2">(ID: {{ selectedClient.id }})</span>
+                </div>
+                <button type="button" (click)="selectedClient = null; loan.clientId = 0"
+                    class="text-red-500 hover:text-red-700 text-sm">Change</button>
+            </div>
+
+            <div *ngIf="!selectedClient">
+                <div class="flex gap-2">
+                    <input type="text" [(ngModel)]="clientSearchTerm" [ngModelOptions]="{standalone: true}"
+                        (keyup.enter)="searchClients()" placeholder="Search Client by Name..."
+                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    <button type="button" (click)="searchClients()"
+                        class="bg-gray-200 hover:bg-gray-300 px-4 rounded font-bold">Search</button>
+                </div>
+
+                <!-- Search Results -->
+                <div *ngIf="clients.length > 0"
+                    class="absolute z-10 w-full bg-white shadow-lg border rounded mt-1 max-h-48 overflow-y-auto">
+                    <div *ngFor="let client of clients"
+                        class="p-2 hover:bg-gray-100 cursor-pointer flex justify-between items-center border-b last:border-0"
+                        (click)="selectClient(client)">
+                        <div>
+                            <div class="font-bold">{{ client.nom }}</div>
+                            <div class="text-xs text-gray-500">{{ client.email }}</div>
+                        </div>
+                        <span class="bg-purple-600 text-white text-xs px-2 py-1 rounded">Select</span>
+                    </div>
+                </div>
+                <div *ngIf="clients.length === 0 && clientSearchTerm && !selectedClient"
+                    class="text-xs text-red-500 mt-1">
+                    Press Enter or Search to find clients.
+                </div>
+            </div>
+            <!-- Hidden Input for Validation -->
+            <input type="number" [(ngModel)]="loan.clientId" name="clientId" required hidden>
         </div>
 
-        <div class="mb-4">
-            <label class="block text-gray-700 text-sm font-bold mb-2" for="clientId">Client ID</label>
-            <input type="number" id="clientId" [(ngModel)]="loan.clientId" name="clientId" required
-                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+        <!-- Book Selection -->
+        <div class="mb-6 relative">
+            <label class="block text-gray-700 text-sm font-bold mb-2">Book</label>
+
+            <div *ngIf="selectedBook"
+                class="flex justify-between items-center bg-blue-100 p-3 rounded mb-2 border border-blue-300">
+                <div>
+                    <span class="font-bold text-blue-800">{{ selectedBook.title }}</span>
+                    <span class="text-xs text-blue-600 ml-2">(ID: {{ selectedBook.id }})</span>
+                </div>
+                <button type="button" (click)="selectedBook = null; loan.bookId = 0"
+                    class="text-red-500 hover:text-red-700 text-sm">Change</button>
+            </div>
+
+            <div *ngIf="!selectedBook">
+                <div class="flex gap-2">
+                    <input type="text" [(ngModel)]="bookSearchTerm" [ngModelOptions]="{standalone: true}"
+                        (keyup.enter)="searchBooks()" placeholder="Search Book by Title..."
+                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    <button type="button" (click)="searchBooks()"
+                        class="bg-gray-200 hover:bg-gray-300 px-4 rounded font-bold">Search</button>
+                </div>
+
+                <!-- Search Results -->
+                <div *ngIf="books.length > 0"
+                    class="absolute z-10 w-full bg-white shadow-lg border rounded mt-1 max-h-48 overflow-y-auto">
+                    <div *ngFor="let book of books"
+                        class="p-2 hover:bg-gray-100 cursor-pointer flex justify-between items-center border-b last:border-0"
+                        (click)="selectBook(book)">
+                        <div>
+                            <div class="font-bold">{{ book.title }}</div>
+                            <div class="text-xs text-gray-500">{{ book.author }}</div>
+                        </div>
+                        <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded">Select</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Hidden Input for Validation -->
+            <input type="number" [(ngModel)]="loan.bookId" name="bookId" required hidden>
         </div>
 
         <div class="mb-4">
@@ -20,16 +94,25 @@
                 class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
         </div>
 
-        <div class="mb-6">
-            <label class="block text-gray-700 text-sm font-bold mb-2" for="dateRetourPrevu">Expected Return Date</label>
+        <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="dateRetourPrevu">Return Date
+                (Expected)</label>
             <input type="date" id="dateRetourPrevu" [(ngModel)]="loan.dateRetourPrevu" name="dateRetourPrevu" required
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="dateRetourEffective">Effective Return Date
+                (Optional)</label>
+            <input type="date" id="dateRetourEffective" [(ngModel)]="loan.dateRetourEffective"
+                name="dateRetourEffective"
                 class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
         </div>
 
         <div class="flex items-center justify-between">
             <button type="submit" [disabled]="!loanForm.form.valid"
-                class="bg-purple-500 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:opacity-50">
-                Save Loan
+                class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:opacity-50">
+                {{ isEditMode ? 'Update Loan' : 'Save Loan' }}
             </button>
             <a routerLink="/loans"
                 class="inline-block align-baseline font-bold text-sm text-purple-500 hover:text-purple-800">

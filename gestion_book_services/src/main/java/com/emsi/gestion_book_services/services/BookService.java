@@ -27,4 +27,20 @@ public class BookService {
     public void deleteBook(Long id) {
         bookRepository.deleteById(id);
     }
+
+    public List<Book> searchBooks(String keyword) {
+        return bookRepository.findByTitleContainingIgnoreCase(keyword);
+    }
+
+    public List<Book> getAvailableBooks(Boolean available) {
+        return bookRepository.findByAvailable(available);
+    }
+
+    public Book updateBook(Long id, Book book) {
+        if (bookRepository.existsById(id)) {
+            book.setId(id);
+            return bookRepository.save(book);
+        }
+        return null;
+    }
 }

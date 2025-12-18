@@ -30,6 +30,20 @@ export class ClientListComponent implements OnInit {
     });
   }
 
+  searchClients(keyword: string) {
+    if (!keyword.trim()) {
+      this.loadClients();
+      return;
+    }
+    this.clientService.searchClients(keyword).subscribe({
+      next: (data) => {
+        this.clients = data;
+        this.cd.detectChanges();
+      },
+      error: (err) => console.error(err)
+    });
+  }
+
   deleteClient(id: number) {
     if (confirm('Are you sure?')) {
       this.clientService.deleteClient(id).subscribe(() => {

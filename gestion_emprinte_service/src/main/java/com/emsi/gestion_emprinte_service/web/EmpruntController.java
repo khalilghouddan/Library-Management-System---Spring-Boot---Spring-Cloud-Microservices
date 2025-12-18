@@ -18,11 +18,6 @@ public class EmpruntController {
         return empruntService.getAllEmprunts();
     }
 
-    @GetMapping("/{id}")
-    public Emprunt getEmpruntById(@PathVariable Long id) {
-        return empruntService.getEmpruntById(id);
-    }
-
     @PostMapping
     public Emprunt saveEmprunt(@RequestBody Emprunt emprunt) {
         return empruntService.saveEmprunt(emprunt);
@@ -31,5 +26,25 @@ public class EmpruntController {
     @DeleteMapping("/{id}")
     public void deleteEmprunt(@PathVariable Long id) {
         empruntService.deleteEmprunt(id);
+    }
+
+    @GetMapping("/search")
+    public List<Emprunt> searchEmprunts(@RequestParam("clientId") Long clientId) {
+        return empruntService.searchEmprunts(clientId);
+    }
+
+    @GetMapping("/filter")
+    public List<Emprunt> filterEmprunts(@RequestParam("status") String status) {
+        return empruntService.filterEmprunts(status);
+    }
+
+    @PutMapping("/{id}")
+    public Emprunt updateEmprunt(@PathVariable Long id, @RequestBody Emprunt emprunt) {
+        return empruntService.updateEmprunt(id, emprunt);
+    }
+
+    @GetMapping("/{id}")
+    public Emprunt getEmpruntById(@PathVariable Long id) {
+        return empruntService.getEmpruntById(id);
     }
 }

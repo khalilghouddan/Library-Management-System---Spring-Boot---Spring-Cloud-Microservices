@@ -26,4 +26,16 @@ export class LoanService {
   deleteLoan(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  searchLoans(clientId: number): Observable<Emprunt[]> {
+    return this.http.get<Emprunt[]>(`${this.apiUrl}/search?clientId=${clientId}`);
+  }
+
+  filterLoans(status: string): Observable<Emprunt[]> {
+    return this.http.get<Emprunt[]>(`${this.apiUrl}/filter?status=${status}`);
+  }
+
+  updateLoan(id: number, loan: Emprunt): Observable<Emprunt> {
+    return this.http.put<Emprunt>(`${this.apiUrl}/${id}`, loan);
+  }
 }

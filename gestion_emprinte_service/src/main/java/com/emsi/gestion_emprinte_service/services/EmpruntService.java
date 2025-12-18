@@ -27,4 +27,25 @@ public class EmpruntService {
     public void deleteEmprunt(Long id) {
         empruntRepository.deleteById(id);
     }
+
+    public List<Emprunt> searchEmprunts(Long clientId) {
+        return empruntRepository.findByClientId(clientId);
+    }
+
+    public List<Emprunt> filterEmprunts(String status) {
+        if ("returned".equalsIgnoreCase(status)) {
+            return empruntRepository.findByDateRetourEffectiveIsNotNull();
+        } else if ("not_returned".equalsIgnoreCase(status)) {
+            return empruntRepository.findByDateRetourEffectiveIsNull();
+        }
+        return getAllEmprunts();
+    }
+
+    public Emprunt updateEmprunt(Long id, Emprunt emprunt) {
+        if (empruntRepository.existsById(id)) {
+            emprunt.setId(id);
+            return empruntRepository.save(emprunt);
+        }
+        return null;
+    }
 }

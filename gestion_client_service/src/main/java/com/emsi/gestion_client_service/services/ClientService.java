@@ -27,4 +27,16 @@ public class ClientService {
     public void deleteClient(Long id) {
         clientRepository.deleteById(id);
     }
+
+    public List<Client> searchClients(String keyword) {
+        return clientRepository.findByNomContainingIgnoreCase(keyword);
+    }
+
+    public Client updateClient(Long id, Client client) {
+        if (clientRepository.existsById(id)) {
+            client.setId(id);
+            return clientRepository.save(client);
+        }
+        return null;
+    }
 }
