@@ -2,6 +2,39 @@
 
 Welcome to the **Library Management System**, a robust and scalable microservices-based application built with **Spring Boot**, **Spring Cloud**, **Angular**, and **Apache Kafka**. This project demonstrates a modern distributed architecture for managing books, clients, and loans.
 
+
+---
+
+## 📸 Screenshots & Diagrams
+
+### 🏗️ Architecture & Design
+| Technical Architecture | Class Diagram |
+| :---: | :---: |
+| ![Architecture](<New folder/35.png>) | ![Classes](<New folder/33.png>) |
+
+| Sequence Diagram (Loan Creation) | Use Case Diagram |
+| :---: | :---: |
+| ![Sequence](<New folder/34.png>) | ![Use Case](<New folder/30.png>) |
+
+### 🖥️ User Interface (Frontend)
+| Dashboard | Book Management |
+| :---: | :---: |
+| ![Dashboard](<New folder/65.png>) | ![Books](<New folder/41.png>) |
+
+| Client Management | Loan Tracking |
+| :---: | :---: |
+| ![Clients](<New folder/66.png>) | ![Loans](<New folder/67.png>) |
+
+### 📊 Project Planning & Analysis
+| Word Cloud | Topic Growth |
+| :---: | :---: |
+| ![Word Cloud](<New folder/61.png>) | ![Topic Growth](<New folder/60.png>) |
+
+| Koha (Existing Solution) | Spring Bookstore Demo |
+| :---: | :---: |
+| ![Koha](<New folder/28.png>) | ![Demo](<New folder/27.png>) |
+
+
 ## 🚀 Architecture Overview
 
 The system is composed of several independent microservices that communicate with each other.
@@ -151,36 +184,7 @@ Open your browser and navigate to: **http://localhost:4200**
 - **Eureka**: Check `http://localhost:8761` to see all services registered.
 - **Gateway**: try `http://localhost:8080/gestion-book-services/api/books`.
 
----
 
-## 📸 Screenshots & Diagrams
-
-### 🏗️ Architecture & Design
-| Technical Architecture | Class Diagram |
-| :---: | :---: |
-| ![Architecture](<New folder/35.png>) | ![Classes](<New folder/33.png>) |
-
-| Sequence Diagram (Loan Creation) | Use Case Diagram |
-| :---: | :---: |
-| ![Sequence](<New folder/34.png>) | ![Use Case](<New folder/30.png>) |
-
-### 🖥️ User Interface (Frontend)
-| Dashboard | Book Management |
-| :---: | :---: |
-| ![Dashboard](<New folder/65.png>) | ![Books](<New folder/41.png>) |
-
-| Client Management | Loan Tracking |
-| :---: | :---: |
-| ![Clients](<New folder/66.png>) | ![Loans](<New folder/67.png>) |
-
-### 📊 Project Planning & Analysis
-| Word Cloud | Topic Growth |
-| :---: | :---: |
-| ![Word Cloud](<New folder/61.png>) | ![Topic Growth](<New folder/60.png>) |
-
-| Koha (Existing Solution) | Spring Bookstore Demo |
-| :---: | :---: |
-| ![Koha](<New folder/28.png>) | ![Demo](<New folder/27.png>) |
 
 | Gantt Chart |
 | :---: |
