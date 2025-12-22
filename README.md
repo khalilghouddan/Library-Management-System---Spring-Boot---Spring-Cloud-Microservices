@@ -185,7 +185,3 @@ Open your browser and navigate to: **http://localhost:4200**
 - **Gateway**: try `http://localhost:8080/gestion-book-services/api/books`.
 
 
-
-| Gantt Chart |
-| :---: |
-| ![Gantt](<New folder/26.png>) |
