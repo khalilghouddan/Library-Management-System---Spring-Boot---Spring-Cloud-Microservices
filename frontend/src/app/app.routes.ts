@@ -6,8 +6,10 @@ import { ClientAddComponent } from './components/client-add/client-add';
 import { LoanListComponent } from './components/loan-list/loan-list';
 import { LoanAddComponent } from './components/loan-add/loan-add';
 
+import { DashboardComponent } from './components/dashboard/dashboard';
+
 export const routes: Routes = [
-    { path: '', redirectTo: 'books', pathMatch: 'full' },
+    { path: '', component: DashboardComponent },
     { path: 'books', component: BookListComponent },
     { path: 'books/add', component: BookAddComponent },
     { path: 'books/edit/:id', component: BookAddComponent },

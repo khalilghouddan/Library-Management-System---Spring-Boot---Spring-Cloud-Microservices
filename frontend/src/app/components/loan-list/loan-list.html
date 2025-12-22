@@ -1,80 +1,119 @@
-<div class="container mx-auto p-4">
-    <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-bold text-gray-800">Loans</h2>
-        <a routerLink="/loans/add" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
-            Add Loan
+<div class="container mx-auto">
+    <!-- Header Section -->
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h2 class="text-3xl font-bold text-gray-800">Loans</h2>
+        </div>
+        <a routerLink="/loans/add"
+            class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            New Loan
         </a>
     </div>
 
-    <div class="mb-6 flex gap-4">
-        <div class="flex-grow">
+    <!-- Filters & Search -->
+    <div class="glass rounded-xl p-4 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div class="relative w-full md:w-1/3">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
             <input type="number" #searchInput (keyup.enter)="searchLoans(searchInput.value)"
                 placeholder="Search by Client ID..."
-                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                class="block w-full pl-10 pr-3 py-2 border border-gray-200 rounded-lg leading-5 bg-white/50 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-purple-500 transition-colors">
         </div>
-        <div>
-            <select #statusFilter (change)="filterLoans(statusFilter.value)"
-                class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
-                <option value="">All Status</option>
-                <option value="returned">Returned</option>
-                <option value="not_returned">Not Returned</option>
-            </select>
+
+        <div class="flex gap-4 w-full md:w-auto">
+            <div class="relative">
+                <select #statusFilter (change)="filterLoans(statusFilter.value)"
+                    class="appearance-none bg-white/50 border border-gray-200 text-gray-700 py-2 px-4 pr-8 rounded-lg leading-tight focus:outline-none focus:bg-white focus:ring-2 focus:ring-purple-500">
+                    <option value="">All Status</option>
+                    <option value="returned">Returned</option>
+                    <option value="not_returned">Not Returned</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                        <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                    </svg>
+                </div>
+            </div>
+
+            <button (click)="searchLoans(searchInput.value)"
+                class="px-6 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-lg font-medium transition-colors shadow-md">
+                Search
+            </button>
         </div>
-        <button (click)="searchLoans(searchInput.value)"
-            class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">Search</button>
     </div>
 
-    <div class="overflow-x-auto bg-white rounded-lg shadow">
+    <!-- Data Table -->
+    <div class="glass rounded-xl overflow-hidden shadow-sm">
         <table class="min-w-full leading-normal">
             <thead>
                 <tr>
                     <th
-                        class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        class="px-6 py-4 border-b border-gray-200 bg-gray-50/50 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
                         Client ID
                     </th>
                     <th
-                        class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        class="px-6 py-4 border-b border-gray-200 bg-gray-50/50 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
                         Book ID
                     </th>
                     <th
-                        class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        class="px-6 py-4 border-b border-gray-200 bg-gray-50/50 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
                         Loan Date
                     </th>
                     <th
-                        class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        class="px-6 py-4 border-b border-gray-200 bg-gray-50/50 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
                         Expected Return
                     </th>
                     <th
-                        class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                        Effective Return
+                        class="px-6 py-4 border-b border-gray-200 bg-gray-50/50 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
+                        Status
                     </th>
                     <th
-                        class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        class="px-6 py-4 border-b border-gray-200 bg-gray-50/50 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">
                         Actions
                     </th>
                 </tr>
             </thead>
-            <tbody>
-                <tr *ngFor="let loan of loans">
-                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">{{ loan.clientId }}</td>
-                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">{{ loan.bookId }}</td>
-                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">{{ loan.dateEmprunt }}</td>
-                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">{{ loan.dateRetourPrevu }}</td>
-                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
-                        <span *ngIf="loan.dateRetourEffective" class="text-green-600 font-semibold">{{
-                            loan.dateRetourEffective }}</span>
-                        <span *ngIf="!loan.dateRetourEffective" class="text-red-500 italic">Not Returned</span>
+            <tbody class="divide-y divide-gray-100">
+                <tr *ngFor="let loan of loans" class="hover:bg-purple-50/30 transition-colors">
+                    <td class="px-6 py-4 text-sm font-medium text-gray-900">#{{ loan.clientId }}</td>
+                    <td class="px-6 py-4 text-sm font-medium text-gray-900">#{{ loan.bookId }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-500">{{ loan.dateEmprunt }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-500">{{ loan.dateRetourPrevu }}</td>
+                    <td class="px-6 py-4">
+                        <span *ngIf="loan.dateRetourEffective"
+                            class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                            Returned: {{ loan.dateRetourEffective }}
+                        </span>
+                        <span *ngIf="!loan.dateRetourEffective"
+                            class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                            Not Returned
+                        </span>
                     </td>
-                    <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
-                        <a [routerLink]="['/loans/edit', loan.id]"
-                            class="text-yellow-600 hover:text-yellow-900 mr-2">Edit</a>
-                        <button (click)="deleteLoan(loan.id)" class="text-red-600 hover:text-red-900">Delete</button>
+                    <td class="px-6 py-4 text-right text-sm font-medium">
+                        <div class="flex justify-end space-x-3">
+                            <a [routerLink]="['/loans/edit', loan.id]"
+                                class="text-indigo-600 hover:text-indigo-900 transition-colors">Edit</a>
+                            <button (click)="deleteLoan(loan.id)"
+                                class="text-red-600 hover:text-red-900 transition-colors">Delete</button>
+                        </div>
                     </td>
                 </tr>
             </tbody>
         </table>
-        <div *ngIf="loans.length === 0" class="p-4 text-center text-gray-500">
-            No loans found.
+        <div *ngIf="loans.length === 0" class="p-12 text-center">
+            <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <h3 class="mt-2 text-sm font-medium text-gray-900">No loans found</h3>
+            <p class="mt-1 text-sm text-gray-500">Create a new loan to get started.</p>
         </div>
     </div>
 </div>

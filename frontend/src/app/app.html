@@ -1,17 +1,72 @@
-<nav class="bg-gray-800 p-4 mb-4">
-  <div class="container mx-auto flex justify-between items-center">
-    <a routerLink="/" class="text-white text-lg font-semibold hover:text-gray-300">Library System</a>
-    <div class="space-x-4">
-      <a routerLink="/books" routerLinkActive="text-blue-400"
-        class="text-gray-300 hover:text-white transition-colors">Books</a>
-      <a routerLink="/clients" routerLinkActive="text-green-400"
-        class="text-gray-300 hover:text-white transition-colors">Clients</a>
-      <a routerLink="/loans" routerLinkActive="text-purple-400"
-        class="text-gray-300 hover:text-white transition-colors">Loans</a>
-    </div>
-  </div>
-</nav>
+<div class="min-h-screen bg-gray-50 flex flex-col">
 
-<div class="bg-gray-50 min-h-screen p-4">
-  <router-outlet></router-outlet>
+  <!-- Horizontal Navbar -->
+  <nav class="bg-gray-900 text-white shadow-lg z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+
+        <!-- Logo / Brand -->
+        <div class="flex-shrink-0 flex items-center">
+          <a routerLink="/"
+            class="text-2xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600 hover:from-purple-300 hover:to-pink-500 transition-all duration-300">
+            LMS
+          </a>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="hidden md:flex space-x-8 items-center">
+          <a routerLink="/" routerLinkActive="text-white border-b-2 border-purple-500"
+            [routerLinkActiveOptions]="{exact: true}"
+            class="text-gray-300 hover:text-white px-1 py-4 text-sm font-medium transition-colors border-b-2 border-transparent">
+            Dashboard
+          </a>
+          <a routerLink="/books" routerLinkActive="text-white border-b-2 border-blue-500"
+            class="text-gray-300 hover:text-white px-1 py-4 text-sm font-medium transition-colors border-b-2 border-transparent">
+            Books
+          </a>
+          <a routerLink="/clients" routerLinkActive="text-white border-b-2 border-green-500"
+            class="text-gray-300 hover:text-white px-1 py-4 text-sm font-medium transition-colors border-b-2 border-transparent">
+            Clients
+          </a>
+          <a routerLink="/loans" routerLinkActive="text-white border-b-2 border-yellow-500"
+            class="text-gray-300 hover:text-white px-1 py-4 text-sm font-medium transition-colors border-b-2 border-transparent">
+            Loans
+          </a>
+        </div>
+
+        <!-- Right Side Actions -->
+        <div class="flex items-center space-x-6">
+          <a routerLink="/loans/add"
+            class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white text-sm font-bold py-2 px-4 rounded-full shadow-md transform hover:-translate-y-0.5 transition-all duration-200">
+            + New Loan
+          </a>
+
+          <!-- User Profile -->
+          <div class="flex items-center space-x-3 pl-6 border-l border-gray-700">
+            <div class="text-right hidden sm:block">
+              <div class="text-sm font-medium text-white">Librarian</div>
+              <div class="text-xs text-gray-400">Library Staff</div>
+            </div>
+            <div
+              class="h-9 w-9 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold shadow-inner">
+              LB
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-4 py-8">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer (Optional) -->
+  <footer class="bg-white border-t border-gray-200 py-6 mt-auto">
+    <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+      &copy; 2024 Library Management System. All rights reserved.
+    </div>
+  </footer>
 </div>

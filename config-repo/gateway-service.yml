@@ -6,19 +6,19 @@ spring:
     gateway:
       routes:
         - id: book-service
-          uri: lb://GESTION-BOOK-SERVICES
+          uri: lb://gestion-book-services
           predicates:
             - Path=/gestion-book-services/**
           filters:
             - StripPrefix=1
         - id: client-service
-          uri: lb://GESTION-CLIENT-SERVICE
+          uri: lb://gestion-client-service
           predicates:
             - Path=/gestion-client-service/**
           filters:
             - StripPrefix=1
         - id: loan-service
-          uri: lb://GESTION-EMPRINTE-SERVICE
+          uri: lb://gestion-emprinte-service
           predicates:
             - Path=/gestion-emprinte-service/**
           filters:
@@ -26,7 +26,7 @@ spring:
       globalcors:
         cors-configurations:
           '[/**]':
-            allowedOrigins: "http://localhost:4200"
+            allowedOriginPatterns: "*"
             allowedMethods:
               - GET
               - POST

@@ -1,0 +1,708 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage[french]{babel}
+\geometry{left=2cm, right=2cm, top=2cm, bottom=2cm}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+\usepackage{array}
+
+
+
+
+% Document
+\begin{document}
+.
+\newpage
+
+
+% Page de remerciements
+\chapter*{Remerciements}
+Nous tenons à exprimer notre sincère gratitude pour le soutien précieux reçu tout                         au long de nos parcours éducatif, en particulier dans l’élaboration de ce projet de fin d'année portant sur la création d'un site web e-commerce. 
+On rend grâce à Dieu, le Tout-Puissant, pour Sa miséricorde et Sa guidance constantes.
+C’est avec Sa bénédiction qu’on a pu persévérer et atteindre ce niveau d’accomplissement.
+À nos respectables parents, votre amour inconditionnel et votre soutien sans faille ont été nos forces motrices. C’est par la grâce de Dieu que nous partageons ces liens familiaux solides.
+À Vous, Majesté, nous souhaitons exprimer notre profonde reconnaissance pour votre leadership éclairé qui inspire constamment notre nation. Votre engagement envers l’éducation et le développement est une source d’inspiration pour nous tous.
+Nous tenons également à remercier chaleureusement Dr.\textbf{Khadija Lekdioui}, notre encadrante dé-voué, dont l’expertise a été précieuse dans la réalisation de ce travail.
+Enfin, nos remerciements s’étendent à tous nos camarades de classe, car ensemble, nous avons partagé des moments d’apprentissage inestimables.
+Que Dieu vous accorde, Majesté, une longue vie et une prospérité continue pour notre nation.
+Avec respect,
+
+
+\vspace{1cm}
+
+
+
+% Table des matières
+\tableofcontents
+% Liste des figures
+\listoffigures
+\newpage
+
+\chapter*{ Introduction générale} % Augmente la taille de la police pour le titre de la section
+
+{\large % Augmente la taille de la police pour le contenu de l'introduction
+Avec l’évolution rapide des systèmes d’information et l’augmentation des besoins en scalabilité, en maintenabilité et en disponibilité des applications, les architectures monolithiques montrent aujourd’hui leurs limites. Dans ce contexte, l’architecture microservices s’impose comme une solution moderne et efficace, permettant de découpler les fonctionnalités métier en services indépendants, autonomes et facilement évolutifs.
+
+Le présent projet consiste à concevoir et implémenter une application de gestion de bibliothèque reposant sur une architecture microservices, en s’appuyant sur l’écosystème Spring Boot et Spring Cloud. L’objectif principal est de mettre en œuvre une solution distribuée, robuste et modulaire, capable de gérer les principales fonctionnalités d’une bibliothèque, notamment la gestion des livres, des clients et des emprunts, tout en assurant une communication fluide entre les différents services.
+
+Afin de garantir une bonne organisation et une meilleure gouvernance des services, le projet intègre plusieurs composants transverses essentiels, tels que Eureka Server pour la découverte des services, Spring Cloud Config Server pour la centralisation des configurations, et Spring Cloud Gateway comme point d’entrée unique du système. Par ailleurs, la communication asynchrone entre certains microservices est assurée à l’aide de Apache Kafka, renforçant la fiabilité et la découplabilité du système.
+
+Chaque microservice est conçu selon le principe de responsabilité unique, disposant de sa propre base de données PostgreSQL, ce qui permet une meilleure isolation des données et une indépendance totale entre les services. L’interface utilisateur est réalisée à l’aide du framework Angular, offrant une expérience utilisateur moderne et réactive, tout en communiquant exclusivement avec l’API Gateway.
+
+Ce rapport présente une analyse détaillée de l’architecture mise en place, des services développés, de l’infrastructure technique ainsi que des choix technologiques adoptés. Il met également en évidence les avantages de l’architecture microservices dans le cadre d’un système de gestion de bibliothèque, en termes de flexibilité, de scalabilité et de maintenabilité.
+
+}
+
+\chapter{Contexte général du projet}
+\newpage
+
+\section{Introduction}
+Ce premier chapitre a pour objectif de présenter le contexte général du projet de gestion de bibliothèque, en mettant en évidence les motivations, les enjeux et le cadre dans lequel ce projet a été réalisé. Il permet de situer le projet dans son environnement technologique et organisationnel, tout en justifiant le choix des solutions et des méthodes adoptées.
+
+Dans un contexte marqué par la digitalisation croissante des services et la complexité grandissante des systèmes d’information, la mise en place d’applications robustes, évolutives et facilement maintenables devient un enjeu majeur. Le recours à une architecture microservices, appuyée par l’écosystème Spring Cloud, répond à ces exigences en favorisant la modularité, la scalabilité et l’indépendance des composants applicatifs.
+
+Ce chapitre détaille ainsi le cadre général du projet, son périmètre fonctionnel, la problématique à résoudre, les objectifs visés, ainsi que les missions et livrables attendus. Il présente également la conduite du projet, en précisant la méthode de travail adoptée, le cycle de vie suivi, la planification des différentes phases, ainsi que la méthodologie de conception retenue pour assurer la réussite du projet.
+
+\section{Cadre général du projet}
+\begin{spacing}{1.2}
+La transformation numérique touche aujourd’hui l’ensemble des secteurs, y compris celui de la gestion documentaire et des bibliothèques. Les systèmes traditionnels, souvent monolithiques, deviennent difficilement maintenables, difficiles à faire évoluer et à adapter aux nouveaux besoins des utilisateurs. Face à ces limites, les architectures distribuées, et plus particulièrement les architectures microservices, offrent une alternative moderne, flexible et évolutive.
+
+Dans ce contexte, le présent projet s’inscrit dans le cadre de la conception et du développement d’un système de gestion de bibliothèque basé sur une architecture microservices, en utilisant les technologies \textbf{Spring Boot}, \textbf{Spring Cloud}, \textbf{Apache Kafka}, \textbf{PostgreSQL} et \textbf{Angular}. Le projet vise à mettre en pratique les concepts étudiés liés aux systèmes distribués, aux microservices, ainsi qu’aux bonnes pratiques de conception logicielle.
+
+Ce projet permet également d’acquérir une expérience concrète dans :
+\begin{itemize}
+    \item L’orchestration de plusieurs services indépendants ;
+    \item La centralisation de la configuration ;
+    \item La découverte des services ;
+    \item La mise en place d’un point d’entrée unique via une API Gateway.
+\end{itemize}
+\end{spacing}
+
+
+\section{Étude bibliométrique}
+
+Afin de mieux comprendre l’évolution des travaux scientifiques et des tendances technologiques liées aux architectures microservices et aux systèmes de gestion de bibliothèques, une étude bibliométrique a été réalisée. Cette analyse permet d’identifier les thématiques dominantes, les concepts les plus récurrents ainsi que leur évolution dans le temps à partir de publications scientifiques pertinentes.
+
+Les données analysées ont été extraites de bases de données académiques reconnues (telles que Scopus, IEEE Xplore ou Google Scholar), en se basant sur des mots-clés comme \textit{Microservices}, \textit{Spring Boot}, \textit{Spring Cloud}, \textit{Distributed Systems}, et \textit{Library Management System}.
+
+\subsection{Analyse par nuage de mots (Word Cloud)}
+
+Le nuage de mots constitue une représentation visuelle des termes les plus fréquemment utilisés dans les titres, résumés et mots-clés des publications analysées. Il permet d’identifier rapidement les concepts centraux abordés dans la littérature scientifique.
+
+La Figure~\ref{fig:wordcloud} met en évidence une forte occurrence des termes liés aux architectures distribuées et aux microservices, notamment \textit{Microservices}, \textit{Cloud}, \textit{Spring Boot}, \textit{API Gateway}, \textit{Scalability} et \textit{Distributed Systems}. Ces résultats confirment la pertinence du choix technologique adopté dans ce projet et soulignent l’intérêt croissant de la communauté scientifique pour ces approches architecturales modernes.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{61.png} % Remplacer par le chemin réel
+    \caption{Nuage de mots issu de l’étude bibliométrique}
+    \label{fig:wordcloud}
+\end{figure}
+
+\subsection{Analyse de la croissance des thématiques (Topic Growth)}
+
+L’analyse de la croissance des thématiques, appelée \textit{Topic Growth}, permet d’étudier l’évolution temporelle des sujets de recherche. Cette analyse met en évidence les thématiques émergentes et celles dont l’intérêt augmente significativement au fil des années.
+
+La Figure~\ref{fig:topicgrowth} montre une croissance notable des publications portant sur les microservices, le cloud computing et les architectures orientées services. Cette tendance confirme que ces thématiques représentent aujourd’hui des axes majeurs de recherche et d’innovation, tant dans le domaine académique qu’industriel.
+
+L’augmentation continue de l’intérêt pour ces sujets justifie pleinement le choix d’une architecture microservices basée sur l’écosystème Spring Cloud pour la réalisation de ce projet.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{60.png} % Remplacer par le chemin réel
+    \caption{Évolution des thématiques de recherche (Topic Growth)}
+    \label{fig:topicgrowth}
+\end{figure}
+
+\subsection{Synthèse de l’étude bibliométrique}
+
+Les résultats de l’étude bibliométrique démontrent clairement que les architectures microservices et les technologies associées constituent des axes de recherche en forte croissance. Cette analyse a permis de valider scientifiquement les orientations technologiques du projet et de positionner celui-ci dans un contexte actuel et pertinent.
+
+Ainsi, l’étude bibliométrique renforce la cohérence du projet et confirme son alignement avec les tendances actuelles du développement logiciel et des systèmes distribués.
+
+
+\section{Périmètre du projet}
+Le périmètre du projet définit les fonctionnalités couvertes, les objectifs à atteindre ainsi que les limites du système développé. Le projet se concentre principalement sur la gestion des entités clés d’une bibliothèque et sur la mise en place d’une architecture logicielle robuste et scalable.
+
+\subsection{Problématique}
+Les systèmes de gestion de bibliothèque traditionnels présentent plusieurs contraintes, notamment :
+\begin{itemize}
+    \item Une forte dépendance entre les différentes fonctionnalités métier ;
+    \item Des difficultés de maintenance et d’évolution ;
+    \item Une faible tolérance aux pannes ;
+    \item Une complexité accrue lors de l’ajout de nouvelles fonctionnalités.
+\end{itemize}
+
+La problématique principale est donc la suivante :  
+
+\textit{Comment concevoir un système de gestion de bibliothèque modulaire, évolutif et maintenable, capable de gérer efficacement les livres, les clients et des emprunts, tout en exploitant les avantages d’une architecture microservices ?}
+
+\subsection{But}
+Le but principal de ce projet est de concevoir et implémenter une application distribuée de gestion de bibliothèque reposant sur une architecture microservices, permettant :
+\begin{itemize}
+    \item Une séparation claire des responsabilités ;
+    \item Une indépendance des services ;
+    \item Une meilleure scalabilité et résilience du système ;
+    \item Une communication efficace entre les services.
+\end{itemize}
+
+Ce projet vise également à renforcer les compétences techniques en développement \textbf{backend} et \textbf{frontend}, ainsi qu’en intégration de services distribués.
+
+\subsection{Missions}
+Les principales missions réalisées dans le cadre de ce projet sont :
+\begin{itemize}
+    \item Analyse des besoins fonctionnels et techniques du système ;
+    \item Développement des microservices métier (gestion des livres, des clients et des emprunts) ;
+    \item Mise en place des services transverses (Eureka Server, Config Server, Gateway) ;
+    \item Intégration de la communication asynchrone via Apache Kafka ;
+    \item Développement de l’interface utilisateur avec Angular ;
+    \item Tests fonctionnels via Postman et validation du bon fonctionnement des services ;
+    \item Documentation et rédaction du rapport final.
+\end{itemize}
+
+\newpage
+\section{Conduite du projet}
+La conduite du projet a été réalisée en suivant une démarche structurée, permettant d’assurer une progression cohérente et maîtrisée tout au long des différentes phases de développement.
+
+\subsection{Méthode}
+Une méthode de développement itérative et incrémentale a été adoptée, inspirée des principes des méthodes agiles. Cette approche permet :
+\begin{itemize}
+    \item Une meilleure adaptation aux changements ;
+    \item Une validation progressive des fonctionnalités ;
+    \item Une détection rapide des erreurs ;
+    \item Une amélioration continue du système.
+\end{itemize}
+
+Chaque fonctionnalité a été développée, testée et validée avant de passer à l’étape suivante.
+
+\section{Planification du projet}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\textwidth]{26.png} % Remplacer par le chemin de votre diagramme de Gantt
+    \caption{Diagramme de Gantt du projet}
+    \label{fig:gantt}
+\end{figure}
+
+\section{Méthodologie de conception}
+\subsubsection{Pourquoi avons-nous choisi UML ?}
+\begin{itemize}
+    \item \textbf{Standardisation et Universalité :} UML est une norme largement reconnue et utilisée dans l'industrie du développement logiciel.
+    \item \textbf{Polyvalence :} UML offre une variété de diagrammes pour représenter différentes perspectives du système, incluant les diagrammes de cas d'utilisation, de séquence et de classes.
+    \item \textbf{Facilitation de la communication :} Les diagrammes UML sont visuels et intuitifs, ce qui facilite les échanges entre les membres de l'équipe et avec les parties prenantes.
+    \item \textbf{Amélioration de la qualité et de la maintenance :} UML fournit une documentation claire et structurée, permettant d’identifier et de résoudre les problèmes dès la conception.
+\end{itemize}
+
+\section{Conclusion}
+À l’issue de ce premier chapitre, le contexte global du projet a été clairement défini, permettant de mieux comprendre les enjeux techniques et organisationnels liés à la mise en place d’un système de gestion de bibliothèque basé sur une architecture microservices. 
+
+La présentation de la méthode de conduite du projet, du cycle de vie adopté et de la planification a mis en évidence une démarche structurée et rigoureuse, garantissant une meilleure maîtrise des délais, des ressources et de la qualité du produit final. Enfin, la méthodologie de conception choisie constitue une base solide pour le développement d’une solution cohérente, évolutive et conforme aux besoins exprimés.
+
+Ce chapitre pose ainsi les fondations essentielles du projet. Les chapitres suivants seront consacrés à l’étude détaillée de l’architecture du système, à la conception technique et à l’implémentation des différents microservices composant la solution proposée.
+
+
+
+
+
+% Chapitre 2 : Étude fonctionnelle
+\chapter{Étude de l'existant}
+
+\newpage
+
+\section{Introduction}
+L’étude de l’existant constitue une étape essentielle dans tout projet de développement logiciel, car elle permet de comprendre les solutions actuellement disponibles, d’identifier leurs forces et leurs limites, et de définir les besoins précis du futur système. Dans le cadre de ce projet de gestion de bibliothèque, cette analyse vise à examiner les différentes solutions existantes, qu’il s’agisse de logiciels traditionnels monolithiques ou de solutions modernes basées sur des architectures microservices.
+
+L’objectif est double : d’une part, comprendre comment les systèmes actuels répondent aux besoins des bibliothèques en termes de gestion des livres, des clients et des emprunts ; d’autre part, dégager les insuffisances et les opportunités d’amélioration afin de concevoir un système innovant, flexible et évolutif. Ce chapitre présente donc un panorama des solutions existantes, une analyse comparative, et établit le cahier des charges fonctionnel et non fonctionnel qui guidera le développement du projet.
+
+\section{Solutions existantes}
+
+\subsection{Logiciels de gestion de bibliothèque traditionnels}
+
+\textbf{Koha}
+\begin{itemize}
+    \item \textbf{Description :} Koha est un logiciel open-source de gestion de bibliothèques utilisé mondialement. Il offre la gestion des catalogues, des emprunts, des réservations et des adhérents.
+    \item \textbf{Fonctionnalités :}
+    \begin{itemize}
+        \item Catalogue en ligne des livres (OPAC)
+        \item Gestion des adhérents et des emprunts
+        \item Notifications automatisées pour retards
+        \item Rapports et statistiques
+    \end{itemize}
+    \item \textbf{Limites :}
+    \begin{itemize}
+        \item Architecture monolithique, difficile à scaler horizontalement
+        \item Moins flexible pour intégrer des services externes
+        \item Interface parfois peu moderne et limitée en personnalisation
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{28.png} % Remplacer par le chemin de votre diagramme de Gantt
+    \caption{Koha}
+    \label{fig:gantt}
+\end{figure}
+
+\textbf{Evergreen}
+\begin{itemize}
+    \item \textbf{Description :} Evergreen est un autre système open-source pour bibliothèques, spécialisé dans les catalogues partagés et les bibliothèques interconnectées.
+    \item \textbf{Fonctionnalités :}
+    \begin{itemize}
+        \item Gestion des emprunts et retours
+        \item Réservation et prêt interbibliothèque
+        \item Statistiques et rapports détaillés
+    \end{itemize}
+    \item \textbf{Limites :}
+    \begin{itemize}
+        \item Complexité de déploiement
+        \item Difficulté à intégrer des fonctionnalités modernes comme les notifications mobiles
+        \item Monolithique, moins adapté aux architectures cloud et microservices
+    \end{itemize}
+\end{itemize}
+
+
+\subsection{Solutions basées sur microservices}
+Des projets open-source comme \textit{Spring Microservices Bookstore Demo} et \textit{Bookstore Microservice} illustrent l'usage des microservices pour gérer des catalogues de livres et des utilisateurs.
+
+\begin{itemize}
+    \item \textbf{Points forts :}
+    \begin{itemize}
+        \item Architecture distribuée avec services indépendants
+        \item Gateway et service discovery pour la communication
+        \item Scalabilité et résilience grâce à Spring Cloud
+    \end{itemize}
+    \item \textbf{Limites :}
+    \begin{itemize}
+        \item Conçus pour la vente de livres plutôt que pour le prêt
+        \item Fonctionnalités de gestion d’emprunts et de retours non implémentées
+        \item Peu de modules pour la gestion avancée des adhérents ou pénalités
+    \end{itemize}
+\end{itemize}
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{27.png} % Remplacer par le chemin de votre diagramme de Gantt
+    \caption{Spring Microservices Bookstore Demo}
+    \label{fig:gantt}
+\end{figure}
+
+
+\section{Analyse comparative}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+\textbf{Solution} & \textbf{Architecture} & \textbf{Adhérents} & \textbf{Emprunts} & \textbf{Scalabilité} & \textbf{Flexibilité} \\ \hline
+Koha & Monolithe & Oui & Oui & Faible & Faible \\ \hline
+Evergreen & Monolithe & Oui & Oui & Moyenne & Moyenne \\ \hline
+Spring Microservices Bookstore Demo & Microservices & Partielle & Non & Élevée & Élevée \\ \hline
+Bookstore Microservice & Microservices & Partielle & Non & Élevée & Élevée \\ \hline
+\end{tabular}
+\caption{Comparaison des solutions existantes}
+\end{table}
+
+\textbf{Observations :}
+\begin{itemize}
+    \item Les systèmes monolithiques existants sont fonctionnels mais manquent de flexibilité et de scalabilité.
+    \item Les systèmes basés sur microservices sont modernes, scalables et facilement extensibles, mais nécessitent l'ajout de modules pour la gestion complète d'une bibliothèque (adhérents, emprunts, pénalités).
+\end{itemize}
+
+
+
+
+
+\section{Cahier des charges}
+
+\subsection{Objectif du projet}
+
+L’objectif principal du projet est de \textbf{concevoir et développer un système de gestion de bibliothèque moderne et distribué}, capable de gérer de manière efficace et sécurisée l’ensemble des opérations liées aux livres, aux clients et aux emprunts. 
+
+Le projet vise à offrir une solution modulable, évolutive et facile à maintenir, en exploitant les avantages de l’architecture \textbf{microservices} et des technologies de l’écosystème \textbf{Spring Cloud}.  
+
+Plus précisément, le projet a pour objectifs :  
+\begin{itemize}
+    \item Centraliser et automatiser la gestion des livres, des clients et des emprunts.
+    \item Assurer une communication fluide entre les services via une architecture distribuée.
+    \item Fournir une interface utilisateur intuitive et réactive pour la consultation et la gestion des données.
+    \item Garantir la sécurité, la performance et la fiabilité des opérations critiques du système.
+\end{itemize}
+
+\subsection{Besoins fonctionnels}
+
+Les besoins fonctionnels définissent les services et fonctionnalités que le système doit fournir :  
+
+\textbf{Gestion des livres :}  
+\begin{itemize}
+    \item Ajouter, modifier, supprimer et consulter les livres.
+    \item Rechercher un livre par mot-clé (titre, auteur, ISBN).
+    \item Filtrer les livres selon leur disponibilité.
+\end{itemize}
+
+\textbf{Gestion des clients :}  
+\begin{itemize}
+    \item Ajouter, modifier, supprimer et consulter les informations des clients.
+    \item Rechercher un client par mot-clé (nom, prénom, email).
+\end{itemize}
+
+\textbf{Gestion des emprunts :}  
+\begin{itemize}
+    \item Créer, modifier, supprimer et consulter les emprunts.
+    \item Associer un livre à un client pour un emprunt.
+    \item Rechercher les emprunts d’un client spécifique.
+    \item Filtrer les emprunts selon leur statut (en cours, terminé).
+\end{itemize}
+
+\textbf{Communication et intégration :}  
+\begin{itemize}
+    \item Utiliser un \textbf{API Gateway} pour centraliser les appels aux microservices.
+    \item Assurer la communication asynchrone entre services critiques via \textbf{Kafka}.
+\end{itemize}
+
+\subsection{Besoins non fonctionnels}
+
+Les besoins non fonctionnels concernent les contraintes et exigences liées à la qualité et à l’environnement du système :  
+
+\textbf{Performance et Scalabilité :}  
+\begin{itemize}
+    \item Le système doit supporter un nombre élevé de requêtes simultanées.
+    \item Chaque microservice doit pouvoir être déployé et mis à l’échelle indépendamment.
+\end{itemize}
+
+\textbf{Sécurité :}  
+\begin{itemize}
+    \item Authentification et contrôle d’accès aux services.
+    \item Protection des données sensibles des clients et des emprunts.
+\end{itemize}
+
+\textbf{Fiabilité et Disponibilité :}  
+\begin{itemize}
+    \item Le système doit être tolérant aux pannes et assurer une haute disponibilité grâce à l’architecture distribuée.
+    \item Gestion des erreurs et des exceptions pour éviter l’interruption des services.
+\end{itemize}
+
+\textbf{Maintenance et évolutivité :}  
+\begin{itemize}
+    \item Code clair et modulaire pour faciliter les mises à jour futures.
+    \item Documentation technique pour chaque microservice.
+\end{itemize}
+
+\subsection{Performances et Optimisation}
+
+Pour garantir une performance optimale, le projet met en œuvre :  
+\begin{itemize}
+    \item \textbf{Caching} des données fréquemment consultées pour réduire le temps de réponse.
+    \item \textbf{Partitionnement de la base de données} et indexation des tables pour accélérer les requêtes.
+    \item Optimisation des \textbf{appels API} via le Gateway pour minimiser la latence.
+    \item Surveillance continue des performances des services via des outils de \textbf{monitoring}.
+\end{itemize}
+
+L’architecture microservices permet également de déployer chaque service sur des instances séparées, optimisant ainsi l’utilisation des ressources et facilitant l’évolution horizontale du système.
+
+
+
+
+\newpage
+\section{Conclusion}
+L’analyse de l’existant a permis de mettre en évidence les limites des solutions traditionnelles, souvent monolithiques, notamment en termes de scalabilité, de maintenabilité et d’intégration avec d’autres systèmes. Les solutions basées sur des architectures microservices apparaissent comme une alternative plus flexible et adaptée aux besoins actuels des bibliothèques, offrant une meilleure modularité et une isolation des données par service.
+
+Le cahier des charges défini à l’issue de cette étude constitue une référence claire pour le développement du système, en précisant les objectifs, les besoins fonctionnels et non fonctionnels, ainsi que les critères de performance et de support. Cette analyse fournit ainsi les bases nécessaires pour concevoir une application de gestion de bibliothèque moderne, robuste et évolutive.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Modélisation et Étude technique}
+
+\newpage
+
+\section{ Introduction}
+La Modélisation Unifiée (UML) est une étape cruciale pour visualiser, spécifier et documenter les artefacts de notre système distribué.
+\section{Modélisation UML}
+
+\subsection{Vue Fonctionnelle (Diagramme de cas d’utilisation)}
+Le diagramme de cas d'utilisation illustre les interactions fonctionnelles entre le bibliothécaire et le système.
+
+\textbf{Acteur Principal :}
+\begin{itemize}
+    \item \textbf{Bibliothécaire :} Utilisateur ayant les droits d’administration pour gérer le catalogue de livres, lister les clients et enregistrer les emprunts et retours.
+\end{itemize}
+
+\textbf{Principaux Cas d'Utilisation :}
+\begin{enumerate}
+    \item \textbf{Gestion des Livres} : Ajouter, Modifier, Supprimer, Rechercher un livre.
+    \item \textbf{Gestion des Clients} : Inscrire un nouveau client, Modifier ses informations.
+    \item \textbf{Gestion des Emprunts} : Créer un nouvel emprunt, Clôturer un emprunt (retour), Consulter l'historique.
+\end{enumerate}
+
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{30.png} 
+    \caption{Diagramme de cas d'utilisation global}
+    \label{fig:usecase}
+\end{figure}
+
+
+\subsection{Vue Dynamique (Diagramme de séquence)}
+Le diagramme de séquence suivant détaille le scénario de création d'un emprunt, montrant l'interaction entre les différentes couches applicatives (Frontend, Gateway, Service, Base de Données).
+
+\textit{Scénario : Création d'un emprunt}
+\begin{enumerate}
+    \item Le bibliothécaire envoie une requête POST avec les détails de l'emprunt (ID Client, ID Livre).
+    \item La requête passe par l' API Gateway .
+    \item Le  Gateway  route la requête vers le Microservice Emprunt.
+    \item Le  Service Emprunt  valide les données et appelle le repository pour sauvegarder.
+    \item Une confirmation est renvoyée au frontend.
+\end{enumerate}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1.1\textwidth]{34.png}
+    \caption{Diagramme de séquence : Création d'un emprunt}
+    \label{fig:sequence}
+\end{figure}
+
+\newpage
+
+\subsection{Vue Logique (Diagramme de Classe)}
+Le diagramme de classes représente la structure statique des données manipulées par les microservices. Les entités sont indépendantes et résident dans leurs bases de données respectives.
+
+\textbf{Entités Principales :}
+\begin{itemize}
+    \item \textbf{Book} : \texttt{id, title, author, isbn, description, price, available}.
+    \item \textbf{Client} : \texttt{id, nom, prenom, email, telephone}.
+    \item \textbf{Emprunt} : \texttt{id, dateEmprunt, dateRetourPrevu, dateRetourEffective, bookId, clientId}.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{33.png}
+    \caption{Diagramme de classes global}
+    \label{fig:classdiagram}
+\end{figure}
+
+\newpage
+\section{Étude technique}
+
+\subsection{Architecture technique}
+L'infrastructure repose sur une architecture microservices orchestrée, garantissant découplage et scalabilité.
+
+\textbf{Composants de l'Architecture :}
+\begin{itemize}
+    \item \textbf{Docker} : Pour la conteneurisation des services techniques (Zookeeper, Kafka).
+    \item \textbf{Netflix Eureka} : Service Registry pour la découverte dynamique des instances.
+    \item \textbf{Spring Cloud Config} : Externalisation configuration.
+    \item \textbf{Apache Kafka} : Broker de messages pour la communication asynchrone entre le service Book et Emprunt.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\textwidth]{35.png}
+    \caption{Diagramme d'architecture technique}
+    \label{fig:techarch}
+\end{figure}
+
+\subsection{Architecture applicative}
+Chaque microservice est développé avec  Spring Boot  et suit une architecture en couches :
+
+\begin{itemize}
+    \item \textbf{Controller Layer} : Expose les endpoints REST (API).
+    \item \textbf{Service Layer} : Contient la logique métier (Validation, Calculs).
+    \item \textbf{Repository Layer (JPA)} : Gère l'accès aux données PostgreSQL.
+    \item \textbf{DTO (Data Transfer Object)} : Objet de transport de données pour éviter d'exposer directement les entités.
+\end{itemize}
+
+\section{Conclusion}
+À travers ce chapitre, une vision complète et cohérente du système a été établie grâce à l’utilisation des diagrammes UML et à l’analyse technique de l’architecture retenue. La modélisation a permis de formaliser les fonctionnalités principales, les interactions entre les différents composants et la structure interne des données.
+L’étude technique a mis en évidence l’intérêt d’une architecture microservices basée sur l’écosystème Spring Cloud, garantissant une meilleure modularité, une forte évolutivité et un découplage efficace des services. Ces éléments constituent une base solide pour la phase de réalisation, qui sera abordée dans le chapitre suivant.
+\newpage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Réalisation}
+
+\newpage
+
+\section{Introduction}
+Ce chapitre présente la phase de réalisation du système de gestion de bibliothèque, correspondant à la mise en œuvre concrète des concepts et modèles définis précédemment. Il détaille l’environnement de développement adopté, la structure globale du projet ainsi que les différentes étapes de l’implémentation.
+L’accent est mis sur le développement des microservices backend, la configuration des composants techniques et la réalisation de l’interface frontend, tout en respectant les principes de l’architecture définie. Ce chapitre illustre ainsi la transformation des modèles théoriques en une application fonctionnelle et opérationnelle.
+
+\section{Environnement de développement}
+La réalisation de ce projet a nécessité la mise en place d'un environnement riche et varié :
+
+\textbf{Outils et IDE :}
+\begin{itemize}
+    \item \textbf{IntelliJ IDEA } : Pour le développement Backend Java/Spring Boot.
+    \item \textbf{Visual Studio Code} : Pour le développement Frontend Angular.
+    \item \textbf{Postman} : Pour tester les APIs REST individuellement avant l'intégration.
+    \item \textbf{Docker Desktop} : Pour exécuter les conteneurs Kafka, Zookeeper et PostgreSQL.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{50.png} 
+    \caption{IntelliJ IDEAs}
+    \label{fig:ui_books}
+\end{figure}
+
+<
+\section{Structure du Projet}
+Le projet est organisé en un "Multi-Module Maven" implicite par dossiers séparés :
+
+\begin{itemize}
+    \item \texttt{eureka\_server} : Serveur de découverte.
+    
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\textwidth]{51.png} 
+    \caption{Interface de gestion des emprunts }
+    \label{fig:ui_books}
+\end{figure}
+
+    \item \texttt{gateway\_service} : Porte d'entrée.
+
+
+    \item \texttt{config\_service} : Serveur de config.
+    \item \texttt{gestion\_book\_services} : Microservice Livre.
+    \item \texttt{gestion\_client\_service} : Microservice Client.
+    \item \texttt{gestion\_emprinte\_service} : Microservice Emprunt.
+    \item \texttt{frontend} : Application Angular.
+\end{itemize}
+
+\subsection{Infrastructure}
+\begin{itemize}
+    \item \textbf{Eureka Server (Tableau de bord)} : \\
+    \texttt{http://localhost:8761} \\
+    \textit{Vérification :} Accédez à cette page pour voir la liste des microservices enregistrés (GATEWAY-SERVICE, GESTION-BOOK-SERVICES, etc.).
+
+    \item \textbf{Config Server (Test de configuration)} : \\
+    \texttt{http://localhost:8888/gateway-service/default} \\
+    \textit{Vérification :} Doit retourner le JSON contenant la configuration du Gateway.
+\end{itemize}
+
+\subsection{Point d'Entrée (Gateway)}
+\begin{itemize}
+    \item \textbf{Test de routage vers Book Service} : \\
+    \texttt{http://localhost:8080/gestion-book-services/api/books} \\
+    \textit{Vérification :} Doit retourner la liste des livres (JSON vide [] ou liste remplie).
+
+    \item \textbf{Test de routage vers Client Service} : \\
+    \texttt{http://localhost:8080/gestion-client-service/api/clients}
+
+    \item \textbf{Test de routage vers Emprunt Service} : \\
+    \texttt{http://localhost:8080/gestion-emprinte-service/api/emprunts}
+\end{itemize}
+
+
+\subsection{Hot Reload (Configuration Dynamique)}
+Pour recharger la configuration d'un service sans redémarrage (ex: Gateway) après une modification dans le dépôt de config :
+\begin{itemize}
+    \item \textbf{URL} : \texttt{http://localhost:8080/actuator/refresh}
+    \item \textbf{Méthode} : POST
+    \item \textbf{Outil} : Postman ou curl (\texttt{curl -X POST http://localhost:8080/actuator/refresh})
+\end{itemize}
+
+\subsection{Vérification Kafka}
+La communication asynchrone ne possède pas d'URL HTTP directe. La vérification se fait par les logs ou l'effet métier :
+\begin{enumerate}
+    \item \textbf{Action} : Créer un emprunt via le service Emprunt.
+    \item \textbf{Vérification} : Vérifier les logs du service Book pour voir la réception de l'événement de mise à jour de disponibilité.
+    \item \textbf{Commande Docker} : \texttt{docker logs <container\_kafka\_id>}
+\end{enumerate}
+
+
+\section{Implémentation des Services}
+
+\subsection{Développement du Backend}
+L'implémentation a commencé par la création des entités JPA, suivie des interfaces Repository étendant \texttt{JpaRepository}. Ensuite, les services métier ont été implémentés pour encapsuler la logique, et enfin les Contrôleurs REST ont été exposés.
+
+\textbf{Exemple de code (Controller) :}
+\begin{verbatim}
+@RestController
+@RequestMapping("/api/books")
+public class BookController {
+    // Endpoints pour le CRUD
+}
+\end{verbatim}
+
+\subsection{Développement du Frontend}
+L'interface Angular a été construite de manière modulaire avec des composants réutilisables (\texttt{book-list}, \texttt{book-add}, \texttt{loan-manager}).
+
+\section{Interfaces de l'application}
+Cette section présente les principales interfaces utilisateur développées avec Angular, mettant en œuvre un design moderne et réactif basé sur Tailwind CSS.
+
+\subsection{Tableau de Bord (Dashboard)}
+Le tableau de bord est la page d'accueil de l'application. Il offre une vue d'ensemble de l'état de la bibliothèque :
+\begin{itemize}
+    \item \textbf{Cartes de Statistiques :} Affichage en temps réel du nombre total de livres, de clients enregistrés et d'emprunts actifs.
+    \item \textbf{Graphique de Tendances :} Visualisation des activités d'emprunt au fil du temps (basée sur Chart.js), permettant d'analyser les périodes de forte demande.
+    \item \textbf{Interface Interactive :} Utilisation d'effets de survol et de transitions pour une expérience utilisateur fluide.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1.1\textwidth]{65.png}
+    \caption{Interface du Tableau de Bord avec statistiques et graphiques}
+    \label{fig:dashboard}
+\end{figure}
+
+\subsection{Gestion des Livres}
+Cette interface permet de gérer le catalogue de la bibliothèque :
+\begin{itemize}
+    \item \textbf{Liste des Livres :} Affichage tabulaire avec recherche dynamique par titre ou auteur.
+    \item \textbf{Ajout et Modification :} Formulaire complet incluant le titre, l'auteur, l'ISBN, le prix et une description détaillée.
+    \item \textbf{Validation :} Contrôles de saisie pour garantir l'intégrité des données avant l'envoi au service backend.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\textwidth]{41.png}
+    \caption{Interface de liste et de recherche des livres}
+    \label{fig:book_list}
+\end{figure}
+
+\subsection{Gestion des Clients}
+L'interface de gestion des membres permet de suivre les utilisateurs de la bibliothèque :
+\begin{itemize}
+    \item \textbf{Profils Clients :} Liste des clients avec génération automatique d'avatars basés sur les initiales.
+    \item \textbf{Recherche Rapide :} Filtrage par nom, email ou identifiant.
+    \item \textbf{Enregistrement :} Formulaire intuitif pour capturer les informations de contact (Email, Téléphone, Nom).
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\textwidth]{66.png}
+    \caption{Interface de gestion des membres de la bibliothèque}
+    \label{fig:client_list}
+\end{figure}
+\newpage
+
+\subsection{Système d'Emprunt}
+C'est le module central permettant de lier les livres aux clients :
+\begin{itemize}
+    \item \textbf{Création d'Emprunt :} Interface de sélection intelligente permettant de rechercher un client et un livre dynamiquement avant de fixer les dates.
+    \item \textbf{Suivi des Retours :} Système de badges de couleur pour distinguer les livres rendus des emprunts en retard.
+    \item \textbf{Gestion des Dates :} Calcul et affichage des dates d'emprunt, de retour prévu et de retour effectif.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\textwidth]{67.png}
+    \caption{Interface de suivi des emprunts et des retours}
+    \label{fig:loan_list}
+\end{figure}
+
+\section*{Conclusion}
+La réalisation du système a permis de concrétiser l’architecture et les choix techniques présentés dans les chapitres précédents. L’implémentation des différents services, la mise en place de l’environnement de développement et la conception des interfaces utilisateur ont abouti à une application cohérente et fonctionnelle répondant aux objectifs fixés.
+Cette phase de développement a également permis de valider l’efficacité de l’architecture microservices adoptée, en termes de modularité, de maintenabilité et de performance. Le chapitre suivant pourra ainsi être consacré à l’évaluation du système, aux tests réalisés ou aux perspectives d’amélioration envisagées.
+
+
+
+
+
+\end{document}
