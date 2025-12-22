@@ -22,16 +22,9 @@
 
 % Page de remerciements
 \chapter*{Remerciements}
-Nous tenons à exprimer notre sincère gratitude pour le soutien précieux reçu tout                         au long de nos parcours éducatif, en particulier dans l’élaboration de ce projet de fin d'année portant sur la création d'un site web e-commerce. 
-On rend grâce à Dieu, le Tout-Puissant, pour Sa miséricorde et Sa guidance constantes.
-C’est avec Sa bénédiction qu’on a pu persévérer et atteindre ce niveau d’accomplissement.
-À nos respectables parents, votre amour inconditionnel et votre soutien sans faille ont été nos forces motrices. C’est par la grâce de Dieu que nous partageons ces liens familiaux solides.
-À Vous, Majesté, nous souhaitons exprimer notre profonde reconnaissance pour votre leadership éclairé qui inspire constamment notre nation. Votre engagement envers l’éducation et le développement est une source d’inspiration pour nous tous.
-Nous tenons également à remercier chaleureusement Dr.\textbf{Khadija Lekdioui}, notre encadrante dé-voué, dont l’expertise a été précieuse dans la réalisation de ce travail.
-Enfin, nos remerciements s’étendent à tous nos camarades de classe, car ensemble, nous avons partagé des moments d’apprentissage inestimables.
-Que Dieu vous accorde, Majesté, une longue vie et une prospérité continue pour notre nation.
-Avec respect,
+Au terme de ce travail, nous tenons à exprimer notre profonde gratitude et nos vifs remerciements à notre professeur, \textbf{Mme Marwa Benyoussef}, pour sa précieuse direction, ses conseils avisés et son accompagnement constant tout au long des séances de travaux pratiques. Ses explications claires et son expertise technique ont été des atouts majeurs dans la réussite de ce projet portant sur les architectures microservices.
 
+Nos remerciements s'adressent également au corps enseignant de l'EMSI pour la qualité de la formation dispensée, ainsi qu'à tous ceux qui, de près ou de loin, ont contribué par leur soutien et leurs encouragements à la concrétisation de ce projet.
 
 \vspace{1cm}
 
@@ -700,6 +693,36 @@ C'est le module central permettant de lier les livres aux clients :
 \section*{Conclusion}
 La réalisation du système a permis de concrétiser l’architecture et les choix techniques présentés dans les chapitres précédents. L’implémentation des différents services, la mise en place de l’environnement de développement et la conception des interfaces utilisateur ont abouti à une application cohérente et fonctionnelle répondant aux objectifs fixés.
 Cette phase de développement a également permis de valider l’efficacité de l’architecture microservices adoptée, en termes de modularité, de maintenabilité et de performance. Le chapitre suivant pourra ainsi être consacré à l’évaluation du système, aux tests réalisés ou aux perspectives d’amélioration envisagées.
+
+
+\newpage
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+La réalisation de ce système de gestion de bibliothèque basé sur une architecture microservices a constitué une étape majeure dans la concrétisation des concepts théoriques liés aux systèmes distribués. Ce projet nous a permis de mettre en œuvre l’ensemble de l’écosystème Spring Cloud (Eureka, Config, Gateway) ainsi que la communication événementielle via Apache Kafka, offrant ainsi une solution moderne, robuste et hautement évolutive.
+
+Au-delà des aspects purement techniques, ce travail nous a confrontés aux défis réels de l’orchestration de services indépendants et de la cohérence des données dans un environnement distribué. L'intégration réussie d'une interface frontend réactive avec Angular vient couronner cette architecture, garantissant une expérience utilisateur fluide et performante.
+
+En conclusion, ce projet ne représente pas seulement l'aboutissement d'un cycle de développement, mais constitue également un socle solide pour des évolutions futures. Les compétences acquises tout au long de cette réalisation ouvrent la voie à des thématiques avancées telles que la conteneurisation globale, le monitoring avancé et l'intégration continue, indispensables dans le paysage actuel de l'ingénierie logicielle.
+
+\newpage
+\chapter*{Annexes}
+\addcontentsline{toc}{chapter}{Annexes}
+
+\section*{Annexe 1 : Guide de déploiement}
+
+\begin{enumerate}
+    \item \textbf{Infrastructure :} Démarrage de Kafka et Zookeeper via Docker.
+    \item \textbf{Backend :} Démarrage de Config Service (8888), Eureka Server (8761), et Gateway (8080).
+    \item \textbf{Microservices :} Lancement des services Book, Client et Emprunt via Maven ou IDE.
+    \item \textbf{Frontend :} Installation (\texttt{npm install}) et lancement (\texttt{ng serve}).
+\end{enumerate}
+
+\section*{Annexe 2 : Endpoints principaux}
+\begin{itemize}
+    \item \textbf{Gateway Route (Books) :} \texttt{http://localhost:8080/gestion-book-services/api/books}
+    \item \textbf{Gateway Route (Clients) :} \texttt{http://localhost:8080/gestion-client-service/api/clients}
+    \item \textbf{Eureka Dashboard :} \texttt{http://localhost:8761}
+\end{itemize}
 
 
 
