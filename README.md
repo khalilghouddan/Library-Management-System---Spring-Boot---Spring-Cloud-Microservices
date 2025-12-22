@@ -30,9 +30,6 @@ Welcome to the **Library Management System**, a robust and scalable microservice
 | :---: | :---: |
 | ![Word Cloud](<New folder/61.png>) | ![Topic Growth](<New folder/60.png>) |
 
-| Koha (Existing Solution) | Spring Bookstore Demo |
-| :---: | :---: |
-| ![Koha](<New folder/28.png>) | ![Demo](<New folder/27.png>) |
 
 
 ## 🚀 Architecture Overview
